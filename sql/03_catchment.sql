@@ -24,10 +24,20 @@ LEFT JOIN anchors s
  AND metres(c.latitude, c.longitude, s.latitude, s.longitude) <= $anchor
 GROUP BY c.lsoa_code;
 
+CREATE OR REPLACE TABLE competition AS
+SELECT c.lsoa_code, COUNT(s.latitude) AS competitors
+FROM candidates c
+LEFT JOIN competitor_shops s
+  ON abs(s.latitude - c.latitude) < $anchor / 100000.0
+ AND abs(s.longitude - c.longitude) < $anchor / 55000.0
+ AND metres(c.latitude, c.longitude, s.latitude, s.longitude) <= $anchor
+GROUP BY c.lsoa_code;
+
 CREATE OR REPLACE TABLE features AS
 SELECT c.lsoa_code, c.lsoa_name, c.district, c.latitude, c.longitude,
-       p.catchment_population, p.income_deprivation, p.share_aged_20_44, f.grocery_stores
+       p.catchment_population, p.income_deprivation, p.share_aged_20_44, f.grocery_stores, m.competitors
 FROM candidates c
 JOIN people p USING (lsoa_code)
 JOIN footfall f USING (lsoa_code)
+JOIN competition m USING (lsoa_code)
 ORDER BY c.lsoa_code;

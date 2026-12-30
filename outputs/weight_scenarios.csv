@@ -1,0 +1,11 @@
+lsoa_code,lsoa_name,chosen,previous (no competitors),equal,demand led,passing trade led,avoid competition,all pharmacies count
+E01005234,Manchester 063A,1,1,1,1,1,1,7
+E01005149,Manchester 008C,2,2,2,3,2,2,3
+E01034126,Manchester 025H,6,9,7,11,6,6,29
+E01005353,Oldham 016D,7,13,6,14,7,8,17
+E01005191,Manchester 021C,10,17,8,18,10,13,24
+E01005382,Oldham 030D,22,46,21,52,20,29,80
+E01005227,Manchester 009D,24,52,25,20,81,22,59
+E01004839,Bolton 026D,26,61,24,64,21,32,64
+E01005089,Manchester 049C,28,64,31,24,88,25,102
+E01005448,Oldham 012A,38,79,29,96,26,45,76

@@ -3,35 +3,35 @@
 ## Recommendation
 Visit these three areas first. This is a screening result, not a decision to open a store.
 
-1. **Longsight, Manchester** (LSOA Manchester 063A). Highest score. About 27,600 people within 1 km, an income deprivation rate of 59% around it, and 3 grocery stores within 500 m. It stays in the top 3 whether distances are tightened or widened.
-2. **Cheetham Hill, Manchester** (Manchester 008C). About 27,500 people, 55%, 3 grocery stores. Second on the main settings, 19th with the tightest distances.
-3. **Daubhill, Bolton** (Bolton 021D). About 22,400 people, 56%, 2 grocery stores. Holds between 7th and 13th across all distance settings, and adds a location outside Manchester.
+1. **Longsight, Manchester** (LSOA Manchester 063A). About 27,600 people within 1 km, an income deprivation rate of 59% around it, 3 grocery stores and no listed competitor within 500 m. The strongest choice, but it has independent pharmacies nearby: counting them drops it to 7th.
+2. **Cheetham Hill, Manchester** (Manchester 008C). About 27,500 people, 55%, 3 grocery stores, no listed competitor. 2nd on the main settings, 11th and 20th with other distances.
+3. **Moss Side, Manchester** (Manchester 025H). About 31,100 people, 48%, 2 grocery stores, no listed competitor. 6th on the main settings but less stable: 13th and 44th with other distances, 29th if every pharmacy counts.
 
 For comparison, the typical (median) Greater Manchester area has about 11,400 people within 1 km, a 28% rate and no grocery store within 500 m.
 
 ## The full shortlist
-| # | Area | People within 1 km | Income deprivation | Grocery stores within 500 m | Rank at 800 / 1,000 / 1,500 m |
-|---|---|---|---|---|---|
-| 1 | Longsight | 27,600 | 59% | 3 | 1 / 1 / 3 |
-| 2 | Cheetham Hill | 27,500 | 55% | 3 | 19 / 2 / 7 |
-| 3 | Chadderton, Oldham | 22,100 | 60% | 2 | 28 / 6 / 35 |
-| 4 | Daubhill, Bolton | 22,400 | 56% | 2 | 7 / 8 / 13 |
-| 5 | Moss Side | 31,100 | 48% | 2 | 27 / 9 / 120 |
-| 6 | Gorton | 19,300 | 56% | 2 | 57 / 17 / 84 |
-| 7 | Halliwell, Bolton | 16,900 | 58% | 3 | 74 / 18 / 43 |
-| 8 | Peel Hall, Wythenshawe | 17,000 | 51% | 4 | 62 / 24 / 68 |
-| 9 | Bury, near the centre | 17,400 | 48% | 4 | 67 / 25 / 195 |
-| 10 | Rochdale centre | 15,000 | 60% | 6 | 49 / 30 / 10 |
+| # | Area | People within 1 km | Income deprivation | Grocery stores | Competitors | Rank at 800 / 1,000 / 1,500 m |
+|---|---|---|---|---|---|---|
+| 1 | Longsight | 27,600 | 59% | 3 | 0 | 1 / 1 / 2 |
+| 2 | Cheetham Hill | 27,500 | 55% | 3 | 0 | 11 / 2 / 20 |
+| 3 | Moss Side | 31,100 | 48% | 2 | 0 | 13 / 6 / 44 |
+| 4 | Werneth, Oldham | 19,300 | 62% | 2 | 0 | 109 / 7 / 11 |
+| 5 | Gorton | 19,300 | 56% | 2 | 0 | 34 / 10 / 24 |
+| 6 | Hollins, Oldham | 19,800 | 45% | 2 | 0 | 78 / 22 / 38 |
+| 7 | Harpurhey | 20,700 | 58% | 1 | 0 | 403 / 24 / 101 |
+| 8 | Daubhill, Bolton (026D) | 18,700 | 45% | 2 | 0 | 63 / 26 / 199 |
+| 9 | Peel Hall, Wythenshawe | 21,600 | 54% | 1 | 0 | 137 / 28 / 254 |
+| 10 | Huddersfield Road, Oldham | 16,800 | 48% | 2 | 0 | 26 / 38 / 196 |
 
-Ranks are out of 1,702 areas. Shortlisted areas are at least 2 km apart. Place names come from the nearest grocery stores.
+Ranks are out of 1,702 areas. Shortlisted areas are at least 2 km apart. Place names come from the nearest grocery stores. Ranks under other weightings are in `outputs/weight_scenarios.csv`.
 
 ## What this does not tell you
-- **Competitors.** Existing health and beauty shops are not in the data, so a high-scoring area may already be well served.
+- **Competitors.** OpenStreetMap is volunteer-mapped, so "none" means none listed. Supermarket pharmacy and beauty aisles are not counted as competitors.
 - **Sales.** No sales or footfall counts were used. Nothing here forecasts revenue.
 - **Units and rent.** Availability, rent, size and frontage are unknown.
-- **Weights.** 40% people, 30% income deprivation and 30% grocery stores are a judgement. Change them in `outputs/scorecard.xlsx`.
+- **Weights.** 35% people, 25% income deprivation, 25% grocery stores and 15% competition are a judgement. Change them in `outputs/scorecard.xlsx`.
 
 ## Next steps
-1. Map existing Savers, Boots, Superdrug, B&M, Home Bargains and pharmacies around the first three areas.
+1. Walk the three areas and confirm which competitors are really there.
 2. Visit each at a weekday lunchtime and on a Saturday.
 3. Check available units and asking rents.

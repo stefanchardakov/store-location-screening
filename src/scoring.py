@@ -2,13 +2,15 @@
 import numpy as np
 import pandas as pd
 
-FACTORS = ["catchment_population", "income_deprivation", "grocery_stores"]
-WEIGHTS = np.array([0.4, 0.3, 0.3])
+FACTORS = ["catchment_population", "income_deprivation", "grocery_stores", "competitors"]
+WEIGHTS = np.array([0.35, 0.25, 0.25, 0.15])
 
 
 def percentiles(df):
     """Rank each factor from 0 to 1 so that different units can be added."""
-    return df[FACTORS].rank(pct=True).to_numpy()
+    values = df[FACTORS].copy()
+    values["competitors"] *= -1  # fewer competitors is better
+    return values.rank(pct=True).to_numpy()
 
 
 def score(df, weights=WEIGHTS):

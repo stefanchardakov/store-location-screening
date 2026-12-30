@@ -8,17 +8,26 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from excel import build_workbook
-from scoring import score, shortlist, top_share
+from scoring import WEIGHTS, score, shortlist, top_share
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 FILES = {"raw_latlong": "lsoa_latlong.csv", "raw_stores": "geolytix.csv",
-         "raw_census": "ts007a_lsoa.csv", "raw_iod": "iod2025_file7.csv"}
+         "raw_census": "ts007a_lsoa.csv", "raw_iod": "iod2025_file7.csv", "raw_osm": "osm_health_beauty.csv"}
+SCENARIOS = {  # people, income deprivation, grocery stores, competitors
+    "chosen": (35, 25, 25, 15),
+    "previous (no competitors)": (40, 30, 30, 0),
+    "equal": (25, 25, 25, 25),
+    "demand led": (45, 35, 10, 10),
+    "passing trade led": (25, 20, 45, 10),
+    "avoid competition": (30, 20, 15, 35),
+}
 
 
-def features(con, catchment=1000, anchor=500):
+def features(con, catchment=1000, anchor=500, pharmacies=False):
     for name in ["01_areas", "02_anchors", "03_catchment"]:
         sql = (ROOT / "sql" / f"{name}.sql").read_text()
+        sql = sql.replace("$pharmacies", str(pharmacies).lower())
         sql = sql.replace("$catchment", str(catchment)).replace("$anchor", str(anchor))
         con.execute(sql)
     return con.execute("SELECT * FROM features").df()
@@ -45,6 +54,16 @@ def main():
         radius_rows.append(ranks.loc[picks.lsoa_code].rename(f"rank_{catchment}m"))
     radius = pd.concat(radius_rows, axis=1)
 
+    # And different weights, or counting every pharmacy as a competitor?
+    codes = list(picks.lsoa_code)
+    ranked = lambda frame, w: pd.Series(score(frame, w), index=frame.lsoa_code).rank(ascending=False, method="min").astype(int)
+    scenarios = pd.DataFrame({name: ranked(df, w).loc[codes] for name, w in SCENARIOS.items()})
+    scenarios["all pharmacies count"] = ranked(features(con, pharmacies=True), WEIGHTS).loc[codes]
+    scenarios.insert(0, "lsoa_name", picks.lsoa_name.values)
+    scenarios.to_csv(ROOT / "outputs" / "weight_scenarios.csv", index_label="lsoa_code")
+    print(scenarios.to_string())
+    print("competitor shops:", con.execute("SELECT count(*) FROM competitor_shops").fetchone()[0])
+
     out = ROOT / "outputs"
     df.sort_values(["score", "lsoa_code"], ascending=[False, True]).to_csv(out / "all_areas.csv", index=False, float_format="%.4f")
     picks = picks.merge(radius, left_on="lsoa_code", right_index=True)
@@ -65,9 +84,9 @@ def main():
     fig.savefig(ROOT / "images" / "score_map.png", dpi=150)
 
     print(len(df), "areas")
-    print(picks[["lsoa_name", "catchment_population", "income_deprivation", "grocery_stores",
+    print(picks[["lsoa_name", "catchment_population", "income_deprivation", "grocery_stores", "competitors",
                  "score", "rank", "top50_share", "rank_800m", "rank_1000m", "rank_1500m"]].to_string(index=False))
-    print(df[["catchment_population", "income_deprivation", "grocery_stores"]].median())
+    print(df[["catchment_population", "income_deprivation", "grocery_stores", "competitors"]].median())
 
 
 if __name__ == "__main__":

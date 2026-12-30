@@ -12,6 +12,7 @@ def frame():
                          "catchment_population": [100, 200, 300, 400],
                          "income_deprivation": [0.1, 0.2, 0.3, 0.4],
                          "grocery_stores": [0, 1, 2, 3],
+                         "competitors": [3, 2, 1, 0],
                          "latitude": [53.50, 53.60, 53.601, 53.70],
                          "longitude": [-2.2, -2.2, -2.2, -2.2]})
 
@@ -32,3 +33,10 @@ def test_shortlist_skips_near_neighbours():
 
 def test_dominant_area_is_always_in_the_top():
     assert top_share(frame(), n=1, draws=200)[3] == 1
+
+
+def test_more_competitors_lowers_the_score():
+    df = frame()
+    crowded = df.copy()
+    crowded.loc[3, "competitors"] = 9
+    assert score(crowded)[3] < score(df)[3]

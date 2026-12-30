@@ -8,6 +8,7 @@
 | income_deprivation | IoD 2025 income score (rate), population weighted over the catchment |
 | share_aged_20_44 | Share of catchment aged 20 to 44 (context only, not scored) |
 | grocery_stores | Grocery stores within 500 m |
+| competitors | Listed competitor shops within 500 m (fewer scores higher) |
 | score | Weighted percentile score, 0 to 100 |
 | top50_share | Share of 5,000 random weightings in which the area ranks in the top 50 |
 | rank | 1 is the highest score |
