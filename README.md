@@ -1,5 +1,7 @@
 # Store location screening: Greater Manchester
 
+[![Tests](https://github.com/stefanchardakov/store-location-screening/actions/workflows/tests.yml/badge.svg)](https://github.com/stefanchardakov/store-location-screening/actions/workflows/tests.yml)
+
 **Question:** where should a value health and beauty retailer look first for a new store?
 
 ![Screening score map](images/score_map.png)
